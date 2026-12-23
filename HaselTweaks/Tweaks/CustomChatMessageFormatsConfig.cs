@@ -35,7 +35,7 @@ public class CustomChatMessageFormatsConfiguration
                     if (!payload.TryGetExpression(out var eColor))
                         continue;
 
-                    if (eColor.TryGetPlaceholderExpression(out var ph) && ph == (int)ExpressionType.StackColor)
+                    if (eColor.TryGetPlaceholderExpressionCompat(out var ph) && ph == ExpressionType.StackColor)
                         colorCount--;
                     else
                         colorCount++;
@@ -394,8 +394,8 @@ public partial class CustomChatMessageFormats
                         case MacroCode.String:
                             {
                                 if (payload.TryGetExpression(out var strExpr)
-                                    && strExpr.TryGetParameterExpression(out var expressionType, out var operand)
-                                    && (ExpressionType)expressionType == ExpressionType.LocalString
+                                    && strExpr.TryGetParameterExpressionCompat(out var expressionType, out var operand)
+                                    && expressionType == ExpressionType.LocalString
                                     && operand.TryGetUInt(out var uintVal))
                                 {
                                     if (uintVal == 1)
@@ -419,8 +419,8 @@ public partial class CustomChatMessageFormats
                                 if (!payload.TryGetExpression(out var eColor))
                                     break;
 
-                                if (eColor.TryGetParameterExpression(out var eColorExprType, out var operand)
-                                    && (ExpressionType)eColorExprType == ExpressionType.GlobalNumber
+                                if (eColor.TryGetParameterExpressionCompat(out var eColorExprType, out var operand)
+                                    && eColorExprType == ExpressionType.GlobalNumber
                                     && operand.TryGetUInt(out var parameterIndex)
                                     && TryGetGNumDefault(parameterIndex - 1, out var eColorVal))
                                 {
@@ -479,7 +479,7 @@ public partial class CustomChatMessageFormats
                         payload.Type == ReadOnlySePayloadType.Macro
                         && payload.MacroCode == MacroCode.String
                         && payload.TryGetExpression(out var expr)
-                        && expr.TryGetParameterExpression(out _, out _);
+                        && expr.TryGetParameterExpressionCompat(out _, out _);
                     if (isStringPlaceholder)
                     {
                         ImGui.BeginTooltip();
@@ -491,8 +491,8 @@ public partial class CustomChatMessageFormats
                         payload.Type == ReadOnlySePayloadType.Macro
                         && payload.MacroCode == MacroCode.Color
                         && payload.TryGetExpression(out expr)
-                        && expr.TryGetPlaceholderExpression(out var exprType)
-                        && (ExpressionType)exprType == ExpressionType.StackColor;
+                        && expr.TryGetPlaceholderExpressionCompat(out var exprType)
+                        && exprType == ExpressionType.StackColor;
                     if (isStackColor)
                     {
                         ImGui.BeginTooltip();
@@ -748,7 +748,7 @@ public partial class CustomChatMessageFormats
                     if (!payload.TryGetExpression(out var eColor))
                         break;
 
-                    if (eColor.TryGetPlaceholderExpression(out var ph) && ph == (int)ExpressionType.StackColor)
+                    if (eColor.TryGetPlaceholderExpressionCompat(out var ph) && ph == ExpressionType.StackColor)
                         textColor.Pop();
                     else if (eColor.TryGetUInt(out var eColorVal)) //if (TryResolveUInt(ref context, eColor, out var eColorVal))
                         textColor.Push(ImGuiCol.Text, SwapRedBlue(eColorVal | 0xFF000000u));
